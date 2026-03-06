@@ -1,0 +1,16 @@
+# Cloudflare Pages Redirects for Peak AI
+
+# Redirect root to main app
+/ /index.html 200
+
+# Handle SPA routing - all unknown routes go to index
+/* /index.html 200
+
+# Health check endpoint
+/health /index.html 200
+
+# API endpoints (if needed in future)
+/api/* /index.html 200
+
+# Legacy redirects (if migrating from other domains)
+# /old-path /new-path 301

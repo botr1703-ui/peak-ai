@@ -1,0 +1,34 @@
+{
+  "name": "peak-ai-gary-health-assistant",
+  "version": "1.0.0",
+  "description": "Personal health optimization assistant based on Gary Brecka's methodologies",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 8080",
+    "build": "echo 'Static site - no build needed'",
+    "start": "echo 'Static site ready'",
+    "deploy": "echo 'Deploy to Cloudflare Pages'"
+  },
+  "keywords": [
+    "gary-brecka",
+    "health-optimization",
+    "mthfr",
+    "methylation",
+    "peak-ai",
+    "health-assistant",
+    "genetic-testing",
+    "brain-fog",
+    "fatigue",
+    "wellness"
+  ],
+  "author": "Peak AI",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "peak-ai-health-assistant"
+  },
+  "homepage": "https://peak-ai.pages.dev",
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

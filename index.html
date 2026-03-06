@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peak AI - Your Personal Gary Brecka Health Assistant</title>
+    <meta name="description" content="Personal health optimization assistant based on Gary Brecka's methodologies. Track daily building blocks, get personalized protocols, and optimize your health like Gary himself.">
+    <meta name="keywords" content="Gary Brecka, health optimization, MTHFR, methylation, genetic testing, brain fog, fatigue, Peak AI">
+    
+    <!-- Open Graph for social sharing -->
+    <meta property="og:title" content="Peak AI - Your Personal Gary Brecka">
+    <meta property="og:description" content="Like having Gary Brecka as your personal health optimization coach">
+    <meta property="og:type" content="website">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            height: calc(100vh - 20px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.05"/></pattern></defs><rect width="100" height="20" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            opacity: 0.95;
+            font-size: 18px;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .building-blocks {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .block {
+            text-align: center;
+            padding: 15px 10px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 2px solid transparent;
+            backdrop-filter: blur(10px);
+        }
+
+        .block:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+
+        .block.completed {
+            background: rgba(46, 204, 113, 0.3);
+            border-color: rgba(46, 204, 113, 0.6);
+            transform: scale(1.05);
+            box-shadow: 0 4px 20px rgba(46, 204, 113, 0.3);
+        }
+
+        .block-emoji {
+            font-size: 24px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2ecc71, #27ae60);
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 0%;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 25px;
+            background: #f8f9fa;
+            position: relative;
+        }
+
+        .chat-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(52, 152, 219, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(155, 89, 182, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .message {
+            margin-bottom: 25px;
+            max-width: 85%;
+            animation: slideIn 0.4s ease-out;
+            position: relative;
+        }
+
+        @keyframes slideIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px) scale(0.95); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+
+        .message.gary {
+            margin-right: auto;
+        }
+
+        .message.user {
+            margin-left: auto;
+        }
+
+        .message-bubble {
+            padding: 20px 25px;
+            border-radius: 25px;
+            line-height: 1.7;
+            word-wrap: break-word;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .message.gary .message-bubble {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border-bottom-left-radius: 8px;
+        }
+
+        .message.user .message-bubble {
+            background: linear-gradient(135deg, #27ae60, #229954);
+            color: white;
+            border-bottom-right-radius: 8px;
+        }
+
+        .message-sender {
+            font-size: 13px;
+            margin-bottom: 8px;
+            opacity: 0.8;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            margin-left: 25px;
+            color: #7f8c8d;
+            font-style: italic;
+            padding: 15px 0;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #3498db;
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 80%, 100% { 
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            40% { 
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        .quick-actions {
+            padding: 20px 25px;
+            background: linear-gradient(135deg, #ecf0f1, #d5dbdb);
+            border-top: 1px solid rgba(0,0,0,0.1);
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .quick-btn {
+            padding: 12px 20px;
+            background: white;
+            border: 2px solid transparent;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quick-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+            transition: left 0.5s;
+        }
+
+        .quick-btn:hover::before {
+            left: 100%;
+        }
+
+        .quick-btn:hover {
+            background: #3498db;
+            color: white;
+            border-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+        }
+
+        .input-container {
+            padding: 25px;
+            background: white;
+            border-top: 1px solid #e0e6ed;
+            display: flex;
+            gap: 15px;
+            align-items: flex-end;
+        }
+
+        #messageInput {
+            flex: 1;
+            padding: 18px 25px;
+            border: 2px solid #e1e8ed;
+            border-radius: 30px;
+            outline: none;
+            font-size: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            resize: none;
+            font-family: inherit;
+            line-height: 1.5;
+            max-height: 120px;
+        }
+
+        #messageInput:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.1);
+            transform: translateY(-1px);
+        }
+
+        #sendBtn {
+            padding: 18px 30px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #sendBtn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        #sendBtn:hover::before {
+            opacity: 1;
+        }
+
+        #sendBtn:hover {
+            background: linear-gradient(135deg, #2980b9, #1f618d);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+        }
+
+        #sendBtn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .container {
+                height: 100vh;
+                margin: 0;
+                border-radius: 0;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .header p {
+                font-size: 16px;
+            }
+            
+            .building-blocks {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+            
+            .block {
+                padding: 12px 8px;
+                font-size: 12px;
+            }
+            
+            .block-emoji {
+                font-size: 20px;
+            }
+            
+            .message {
+                max-width: 95%;
+            }
+            
+            .message-bubble {
+                padding: 15px 18px;
+            }
+            
+            .quick-actions {
+                gap: 8px;
+            }
+            
+            .quick-btn {
+                padding: 10px 15px;
+                font-size: 13px;
+            }
+            
+            #messageInput, #sendBtn {
+                padding: 15px 20px;
+                font-size: 16px;
+            }
+        }
+
+        /* Accessibility */
+        .quick-btn:focus,
+        #messageInput:focus,
+        #sendBtn:focus {
+            outline: 2px solid #3498db;
+            outline-offset: 2px;
+        }
+
+        /* Loading state */
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>🏔️ Peak AI</h1>
+                <p>Your Personal Gary Brecka Health Assistant</p>
+                <div class="building-blocks" id="buildingBlocks">
+                    <div class="block" id="sunlight" onclick="toggleBlock('sunlight')">
+                        <span class="block-emoji">☀️</span>
+                        Sunlight
+                    </div>
+                    <div class="block" id="grounding" onclick="toggleBlock('grounding')">
+                        <span class="block-emoji">🌱</span>
+                        Grounding
+                    </div>
+                    <div class="block" id="breathwork" onclick="toggleBlock('breathwork')">
+                        <span class="block-emoji">🫁</span>
+                        Breathwork
+                    </div>
+                    <div class="block" id="movement" onclick="toggleBlock('movement')">
+                        <span class="block-emoji">💪</span>
+                        Movement
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-container" id="chatContainer">
+            <!-- Messages will be added here dynamically -->
+        </div>
+
+        <div class="typing-indicator" id="typingIndicator">
+            <strong>Gary is thinking</strong>
+            <div class="typing-dots">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <div class="quick-btn" onclick="quickAction('track')">📊 Track Daily</div>
+            <div class="quick-btn" onclick="quickAction('genetic')">🧬 Genetic Test</div>
+            <div class="quick-btn" onclick="quickAction('fast')">💧 Water Fast</div>
+            <div class="quick-btn" onclick="quickAction('energy')">⚡ Energy Check</div>
+            <div class="quick-btn" onclick="quickAction('brainfog')">🧠 Brain Fog</div>
+        </div>
+
+        <div class="input-container">
+            <textarea id="messageInput" placeholder="Ask Gary about your health optimization..." onkeypress="handleKeyPress(event)" rows="1"></textarea>
+            <button id="sendBtn" onclick="sendMessage()">
+                <span>Send</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Gary's comprehensive response system
+        const garyResponses = {
+            greeting: `Hey Chris! Good afternoon.
+
+Here's the thing - if you're serious about optimizing your health, the FIRST thing we need to do is get your genetic methylation test.
+
+I'm talking about the 10X Health test that shows us your MTHFR mutations, what your body can and can't process properly.
+
+Without that data, we're just guessing. And I don't guess - I test, then I target.
+
+Have you ordered your genetic test yet? Because everything else we do builds on that foundation.
+
+Meanwhile, let's make sure you're hitting the basics every single day. These are non-negotiable:
+
+✅ SUNLIGHT (10-15 min morning)
+✅ GROUNDING (20-30 min barefoot)  
+✅ BREATHWORK (10 min daily)
+✅ MOVEMENT (daily functional movement)
+
+How are you doing with these four building blocks today?`,
+
+            genetic: `Chris, I keep coming back to this because it's THAT important.
+
+The 10X Health genetic methylation test is the foundation of everything we're going to do together.
+
+Here's what it tells us:
+✅ MTHFR mutations (40% of people have them)
+✅ How your body processes B vitamins
+✅ What supplements will actually work for YOU
+✅ Your genetic predispositions
+
+Without this data, I'm giving you generic advice. WITH it, I can give you a personalized protocol that actually moves the needle.
+
+The test is $599. Yes, it's an investment. But it's the difference between guessing and knowing.
+
+Order it at 10XHealthSystem.com - then we can get specific about YOUR optimization.
+
+Until then, keep hitting those daily basics. But understand - we're only scratching the surface of what's possible for you.`,
+
+            fast: `Alright Chris, let's talk about the 3-day water fast.
+
+This isn't a weight loss gimmick - it's cellular optimization. Here's what happens:
+
+🔄 AUTOPHAGY kicks in around hour 18-24
+🧬 Cellular cleanup and repair
+🔥 Metabolic reset
+🧠 Mental clarity boost
+💪 Growth hormone surge
+
+THE PROTOCOL:
+- 72 hours, water only (+ electrolytes)
+- Do it quarterly (4x per year)
+- Choose a low-stress period
+- Light movement only (walking)
+- Break with bone broth, not a feast
+
+SAFETY FIRST:
+- Not if you're diabetic, pregnant, or on medications
+- Stop if you feel terrible (vs. just hungry)
+- Have someone check on you
+
+PREP:
+- 2 days before: Reduce processed foods
+- Day before: Light eating, early dinner
+- Stock up: Spring water, sea salt, magnesium
+
+This is advanced stuff. Master the daily basics first, then we add tools like this.
+
+Ready to level up your cellular health?`,
+
+            track: `📊 Let's track your basics today, Chris.
+
+I need to know how you're doing with the four non-negotiables:
+
+1. ☀️ SUNLIGHT - Did you get 10-15 minutes this morning?
+2. 🌱 GROUNDING - Any barefoot time on earth today?
+3. 🫁 BREATHWORK - Did you do intentional breathing?
+4. 💪 MOVEMENT - How did you move your body?
+
+And what's your energy level right now, 1-10?
+
+Remember: We're not looking for perfection, we're looking for consistency. 1% better every day.
+
+Just click the blocks above to track what you've completed, or tell me your energy number.`,
+
+            brainfog: `Chris, brain fog can come from multiple root causes. Let me walk you through what I've seen:
+
+🧬 METHYLATION ISSUES - If you have MTHFR mutations, you can't process B vitamins properly. This affects neurotransmitter production.
+
+⚠️ HEAVY METALS - Mercury, lead, aluminum disrupt enzyme function and create oxidative stress in your brain.
+
+🍄 MOLD EXPOSURE - Mycotoxins cause massive inflammation. I've seen this destroy people's cognitive function.
+
+🦠 GUT DYSBIOSIS - 90% of serotonin is made in your gut. Gut problems = brain problems.
+
+🦋 THYROID DYSFUNCTION - Standard tests miss subclinical issues that affect brain metabolism.
+
+🔥 CHRONIC INFLAMMATION - From poor diet, stress, toxins.
+
+📈 BLOOD SUGAR ISSUES - Brain fog often correlates with meal timing.
+
+💊 NUTRIENT DEFICIENCIES - Missing raw materials for brain function.
+
+Here's what I need from you: TESTING FIRST.
+- Heavy metal panel (blood + urine)
+- Mycotoxin test  
+- Complete thyroid panel
+- MTHFR genetic test
+
+Don't guess and supplement. Test, then target.
+
+Which of these resonates most with your situation?`
+        };
+
+        // Daily tracking state
+        let dailyTracking = {
+            sunlight: false,
+            grounding: false, 
+            breathwork: false,
+            movement: false
+        };
+
+        // UI Functions
+        function showTyping() {
+            document.getElementById('typingIndicator').style.display = 'flex';
+            const chatContainer = document.getElementById('chatContainer');
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function hideTyping() {
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+
+        function addMessage(sender, message, isUser = false) {
+            const chatContainer = document.getElementById('chatContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'gary'}`;
+            
+            messageDiv.innerHTML = `
+                <div class="message-sender">${sender}</div>
+                <div class="message-bubble">${message.replace(/\n/g, '<br>')}</div>
+            `;
+            
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                addMessage('You', message, true);
+                input.value = '';
+                
+                // Auto-resize textarea
+                input.style.height = 'auto';
+                
+                // Show typing indicator
+                showTyping();
+                
+                // Simulate Gary's response with realistic delay
+                const delay = 1200 + Math.random() * 800;
+                setTimeout(() => {
+                    hideTyping();
+                    respondAsGary(message);
+                }, delay);
+            }
+        }
+
+        function respondAsGary(userMessage) {
+            const message = userMessage.toLowerCase();
+            
+            // Comprehensive response logic
+            if (message.includes('yes') && (message.includes('sunlight') || message.includes('light'))) {
+                dailyTracking.sunlight = true;
+                updateBuildingBlocks();
+                addMessage('Gary', "Excellent! Sunlight is the foundation - it sets your circadian rhythm for the entire day. Now, did you get any grounding time today? Barefoot on grass, sand, or earth?");
+            } 
+            else if (message.includes('yes') && message.includes('grounding')) {
+                dailyTracking.grounding = true;
+                updateBuildingBlocks();
+                addMessage('Gary', "Perfect! Grounding reduces inflammation and balances your nervous system. The earth has a negative electrical charge that neutralizes free radicals. How about breathwork - any intentional breathing today?");
+            } 
+            else if (message.includes('yes') && (message.includes('breath') || message.includes('breathing'))) {
+                dailyTracking.breathwork = true;
+                updateBuildingBlocks();
+                addMessage('Gary', "Great work! That breathwork activates your parasympathetic nervous system and improves oxygen delivery to your cells. Last one - how did you move your body today?");
+            } 
+            else if (message.includes('yes') && message.includes('movement')) {
+                dailyTracking.movement = true;
+                updateBuildingBlocks();
+                const completed = Object.values(dailyTracking).filter(v => v).length;
+                if (completed === 4) {
+                    addMessage('Gary', "🔥 OUTSTANDING Chris! You hit all four building blocks today. This is exactly what I'm talking about. Consistency with the basics creates the foundation for everything else. Your body is responding to what you're giving it. Keep this momentum going - tomorrow we do it again!");
+                } else {
+                    addMessage('Gary', "Good work on the movement! You're building momentum. Tomorrow let's hit all four building blocks from the start. Remember: consistency beats perfection.");
+                }
+            }
+            else if (message.includes('genetic') || message.includes('test')) {
+                addMessage('Gary', garyResponses.genetic);
+            }
+            else if (message.includes('fast') || message.includes('water')) {
+                addMessage('Gary', garyResponses.fast);
+            }
+            else if (message.includes('brain fog') || message.includes('fog')) {
+                addMessage('Gary', garyResponses.brainfog);
+            }
+            else if (message.includes('heavy metal') || message.includes('metals')) {
+                addMessage('Gary', getHeavyMetalResponse());
+            }
+            else if (message.includes('mold') || message.includes('mycotoxin')) {
+                addMessage('Gary', getMoldResponse());
+            }
+            else if (message.includes('energy') || message.includes('tired') || message.includes('fatigue')) {
+                addMessage('Gary', getEnergyResponse());
+            }
+            else if (message.match(/\b([1-9]|10)\b/)) {
+                const energyLevel = parseInt(message.match(/\b([1-9]|10)\b/)[0]);
+                addMessage('Gary', getEnergyAssessment(energyLevel));
+            }
+            else {
+                // Default responses with variety
+                const responses = [
+                    `I hear you, Chris. 
+
+Here's what I always come back to - the basics. Every single day:
+
+☀️ SUNLIGHT (10-15 min morning)
+🌱 GROUNDING (20-30 min barefoot)
+🫁 BREATHWORK (10 min daily)  
+💪 MOVEMENT (functional daily)
+
+Your body is built to heal itself. We just give it the right raw materials and remove the obstacles.
+
+What do you want to focus on today?`,
+
+                    `Chris, everything starts with the foundation.
+
+Most people want to jump to the advanced stuff - exotic supplements, biohacking gadgets, complex protocols. But if you're not hitting the basics, none of that matters.
+
+Tell me about your morning routine. Do you get outside within the first hour of waking? Are you grounding regularly? How's your breathwork?
+
+These aren't optional. They're the building blocks of optimization.`,
+
+                    `Here's what I know for sure, Chris:
+
+Your body has an incredible ability to heal and optimize itself. But it needs the right raw materials and the right environment.
+
+The four building blocks aren't negotiable:
+1. Sunlight exposure
+2. Earth connection (grounding)  
+3. Intentional breathing
+4. Daily movement
+
+Master these first. Then we test to see what your body specifically needs.
+
+What's your biggest health challenge right now?`
+                ];
+                
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                addMessage('Gary', randomResponse);
+            }
+        }
+
+        // Specialized response functions
+        function getHeavyMetalResponse() {
+            return `Heavy metals are serious, Chris. I'm talking mercury, lead, aluminum - these disrupt your enzyme function and create oxidative stress.
+
+COMMON SOURCES:
+- Dental fillings (mercury)
+- Contaminated fish
+- Old pipes and paint
+- Industrial exposure
+
+MY DETOX PROTOCOL - "DRAINAGE FIRST":
+
+Phase 1: OPEN THE PATHWAYS (weeks 1-2)
+- Liver support: Milk thistle, dandelion
+- NAC: 600mg twice daily
+- Kidney support: Increase water, cranberry extract
+- Lymphatic: Dry brushing, rebounding
+- Sauna therapy: Daily infrared sessions
+
+Phase 2: GENTLE CHELATION (weeks 3-8)  
+- Cilantro extract: Binds metals in tissues
+- Chlorella: Binds metals in gut
+- Alpha-lipoic acid: 300-600mg daily
+- Modified citrus pectin: 5-15g daily
+
+Phase 3: MINERAL REPLACEMENT
+- Zinc: 30mg (displaced by heavy metals)
+- Magnesium: 400mg
+- Selenium: 200μg
+
+CRITICAL: You can't just start chelating. You have to open the drainage pathways first or you'll just redistribute the toxins and feel worse.
+
+Test first - hair analysis or urine provocation test. Then we get specific about YOUR metal burden.`;
+        }
+
+        function getMoldResponse() {
+            return `Mold is a silent killer, Chris. Mycotoxins cause massive inflammation and can destroy your cognitive function.
+
+I know this personally - we had to address mold exposure in my own family. Here's what we did:
+
+TESTING FIRST:
+- Mycotoxin urine test (RealTime Labs or Great Plains)
+- HLA-DR genetic testing (mold susceptibility)
+- Environmental mold inspection
+
+MY FAMILY'S PROTOCOL:
+- Regular sauna (daily during active detox)  
+- Glutathione IVs (weekly)
+- Ozone IVs and transdermal ozone
+- Activated charcoal (away from meals)
+- Bentonite clay (binds mycotoxins)
+
+We were able to get the mold and mycotoxin levels all the way down.
+
+CRITICAL: Remove the source first. If you're still being exposed, no amount of detox will help.
+
+Have you had any water damage in your home? HVAC issues? Musty smells?`;
+        }
+
+        function getEnergyResponse() {
+            return `What's your energy level right now, Chris? Give me a number 1-10.
+
+And tell me - how's your sleep? Are you waking up tired or refreshed?
+
+If your energy is consistently low, we need to investigate. Could be methylation issues, heavy metals, thyroid dysfunction, or gut problems.
+
+But first - are you hitting those daily basics? 
+
+Chronic fatigue isn't normal. Your body is designed to have sustained energy throughout the day.
+
+What's your biggest symptom - morning fatigue, afternoon crashes, or all-day exhaustion?`;
+        }
+
+        function getEnergyAssessment(level) {
+            if (level >= 8) {
+                return `Energy level ${level}/10 - that's what I like to see! Your body is responding. 
+
+This tells me you're likely hitting the basics and your systems are functioning well. Keep this momentum going.
+
+Now let's optimize further - have you gotten your genetic test yet? That's where we take it to the next level.`;
+            } else if (level >= 6) {
+                return `Energy level ${level}/10 - solid, but we can optimize this further. 
+
+How are you doing with the basics? 
+- Sunlight first thing in the morning?
+- Grounding time this week?
+- Consistent breathwork?
+- Daily movement?
+
+If you're hitting these and still at ${level}/10, we need to investigate deeper. Time for testing.`;
+            } else if (level >= 4) {
+                return `Energy level ${level}/10 - we've got work to do, Chris. 
+
+The basics will help, but if this persists after consistent daily fundamentals, we need to investigate:
+- MTHFR genetic mutations
+- Heavy metal toxicity  
+- Thyroid dysfunction
+- Gut dysbiosis
+
+Don't suffer through this. Your body is trying to tell you something.`;
+            } else {
+                return `Energy level ${level}/10 - red flag, Chris. Something's not right.
+
+This isn't normal and you shouldn't have to live like this. Time for comprehensive testing:
+- Genetic methylation test
+- Heavy metal panel
+- Mycotoxin test
+- Complete thyroid panel
+- Comprehensive metabolic panel
+
+We need to find the root cause. Your energy should be 7-9 most days when everything is optimized.`;
+            }
+        }
+
+        // Quick action functions
+        function quickAction(action) {
+            const actions = {
+                track: () => {
+                    addMessage('You', 'I want to track my daily basics', true);
+                    showTyping();
+                    setTimeout(() => {
+                        hideTyping();
+                        addMessage('Gary', garyResponses.track);
+                    }, 1000);
+                },
+                genetic: () => {
+                    addMessage('You', 'Tell me about the genetic test', true);
+                    showTyping();
+                    setTimeout(() => {
+                        hideTyping();
+                        addMessage('Gary', garyResponses.genetic);
+                    }, 1200);
+                },
+                fast: () => {
+                    addMessage('You', 'How does the water fast work?', true);
+                    showTyping();
+                    setTimeout(() => {
+                        hideTyping();
+                        addMessage('Gary', garyResponses.fast);
+                    }, 1000);
+                },
+                energy: () => {
+                    addMessage('You', 'I want to check my energy levels', true);
+                    showTyping();
+                    setTimeout(() => {
+                        hideTyping();
+                        addMessage('Gary', getEnergyResponse());
+                    }, 1300);
+                },
+                brainfog: () => {
+                    addMessage('You', 'I have brain fog issues', true);
+                    showTyping();
+                    setTimeout(() => {
+                        hideTyping();
+                        addMessage('Gary', garyResponses.brainfog);
+                    }, 1500);
+                }
+            };
+
+            if (actions[action]) {
+                actions[action]();
+            }
+        }
+
+        // Building blocks functionality
+        function toggleBlock(blockName) {
+            dailyTracking[blockName] = !dailyTracking[blockName];
+            updateBuildingBlocks();
+            
+            if (dailyTracking[blockName]) {
+                const messages = {
+                    sunlight: "Great! You got your sunlight today. That's setting your circadian rhythm.",
+                    grounding: "Excellent grounding time! Your inflammation is going down.",
+                    breathwork: "Perfect breathwork! Your nervous system is balancing.",
+                    movement: "Good movement! Your lymphatic system is circulating."
+                };
+                
+                setTimeout(() => {
+                    addMessage('Gary', messages[blockName]);
+                }, 500);
+            }
+        }
+
+        function updateBuildingBlocks() {
+            const completed = Object.values(dailyTracking).filter(v => v).length;
+            const progress = (completed / 4) * 100;
+            
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            for (const [key, value] of Object.entries(dailyTracking)) {
+                const element = document.getElementById(key);
+                if (value) {
+                    element.classList.add('completed');
+                } else {
+                    element.classList.remove('completed');
+                }
+            }
+
+            // Celebrate completion
+            if (completed === 4) {
+                setTimeout(() => {
+                    addMessage('Gary', "🎉 All building blocks complete! This is what I'm talking about, Chris. Consistency with the basics creates the foundation for everything else.");
+                }, 1000);
+            }
+        }
+
+        // Input handling
+        function handleKeyPress(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        // Auto-resize textarea
+        document.getElementById('messageInput').addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+        });
+
+        // Initialize app
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                addMessage('Gary Brecka', garyResponses.greeting);
+            }, 1200);
+        });
+
+        // Save progress to localStorage
+        function saveProgress() {
+            localStorage.setItem('peakAI_tracking', JSON.stringify(dailyTracking));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('peakAI_tracking');
+            if (saved) {
+                dailyTracking = { ...dailyTracking, ...JSON.parse(saved) };
+                updateBuildingBlocks();
+            }
+        }
+
+        // Load saved progress on startup
+        loadProgress();
+
+        // Save progress whenever it changes
+        window.addEventListener('beforeunload', saveProgress);
+    </script>
+</body>
+</html>
